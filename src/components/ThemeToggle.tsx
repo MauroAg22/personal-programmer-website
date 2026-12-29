@@ -11,12 +11,33 @@ function getStoredTheme(): Theme {
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement
-  if (theme === "system") {
-    root.removeAttribute("data-theme")
-  } else {
-    root.setAttribute("data-theme", theme)
+  const next = theme === "system" ? null : theme
+
+  const swap = () => {
+    if (next) {
+      root.setAttribute("data-theme", next)
+    } else {
+      root.removeAttribute("data-theme")
+    }
+    window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT))
   }
-  window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT))
+
+  // En la carga inicial el tema ya está puesto: el fundido es solo para cambios
+  const animate =
+    root.getAttribute("data-theme") !== next &&
+    "startViewTransition" in document &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+  if (!animate) {
+    swap()
+    return
+  }
+
+  root.classList.add("theme-switching")
+  const transition = document.startViewTransition(swap)
+  // Un segundo clic rápido cancela el fundido anterior; no es un error
+  transition.ready.catch(() => {})
+  transition.finished.finally(() => root.classList.remove("theme-switching"))
 }
 
 const OPTIONS: { value: Theme; label: string; Icon: typeof Sun }[] = [
@@ -37,7 +58,7 @@ function ThemeToggle() {
     <div
       role="group"
       aria-label="Tema de color"
-      className="inline-flex h-9 items-center rounded-lg border border-border-strong p-0.5 transition-colors hover:border-accent"
+      className="inline-flex h-9 items-center rounded-lg bg-well p-0.5 ring-1 ring-border ring-inset"
     >
       {OPTIONS.map(({ value, label, Icon }) => (
         <button
@@ -47,8 +68,10 @@ function ThemeToggle() {
           aria-label={label}
           aria-pressed={theme === value}
           title={label}
-          className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:text-accent-text ${
-            theme === value ? "bg-surface-2 text-text" : "text-text-subtle"
+          className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors hover:text-accent-text ${
+            theme === value
+              ? "bg-raised text-text shadow-card ring-1 ring-border"
+              : "text-text-subtle"
           }`}
         >
           <Icon className="h-3.75 w-3.75" />

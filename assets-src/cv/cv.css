@@ -1,6 +1,6 @@
 /*
  * Base común de las tres versiones del CV.
- * Los tokens son los del modo claro de src/index.css: el azul es identidad y
+ * Paleta propia para impresión, independiente de src/index.css: el azul es identidad y
  * estructura, el texto es neutro y el coral es solo acento (líneas y viñetas,
  * nunca texto: sobre blanco no llega a contraste AA).
  * La página impresa va sobre blanco puro, a diferencia del sitio: en papel el

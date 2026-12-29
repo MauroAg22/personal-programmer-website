@@ -1,7 +1,7 @@
 # Portfolio de Mauro Lucero — Sistema de Diseño
 
 > Documento vivo. Refleja el estado real del código.
-> Última actualización: 2026-09-16 (v2 — rediseño enterprise)
+> Última actualización: 2026-12-29 (v3 — un solo sistema visual para ambos temas)
 
 ---
 
@@ -19,88 +19,89 @@
 
 ---
 
-## 2. Paleta de colores
+## 2. Sistema visual
 
-### Marca
+### Principio: un solo diseño, dos exposiciones
 
-| Nombre      | Hex       | Uso                                            |
-| ----------- | --------- | ---------------------------------------------- |
-| Primary     | `#152251` | Color de marca, fondos oscuros, logos internos |
-| Primary 600 | `#203075` | Estados intermedios                            |
-| Primary 500 | `#26378b` | Acentos de marca                               |
-| Accent      | `#f86449` | Detalles: eyebrows, dots, focus ring, iconos   |
+Claro y oscuro no son dos paletas: son la misma escena con distinta luz. Tres reglas lo sostienen:
 
-**Regla de uso del acento (importante)**: el coral es un acento, no un color de superficie. Nunca se usa como fondo de botón primario ni como color de texto corrido — `#f86449` sobre blanco no llega a contraste AA. Para texto se usa el token `--accent-text`, que es una variante accesible por tema.
+1. **Un solo matiz.** Todos los neutros usan el matiz 265 (el azul de marca) con croma muy bajo. Entre temas cambia la luminosidad, no el color.
+2. **El mismo orden de profundidad.** Lo que se acerca, se aclara, de día y de noche: `band` < `bg` < `surface` < `raised`. `well` hace lo contrario: se hunde dentro de la tarjeta.
+3. **Una sola definición por token.** Cada color se escribe una vez en `src/index.css` con `light-dark(claro, oscuro)`. No hay bloques separados por tema, así que un token no puede existir en uno y faltar en el otro.
 
-### Botones
+Ninguna superficie ni texto usa `#ffffff` ni `#000000`.
 
-El botón primario es **tinta invertida** (`bg-text` / `text-background`): negro-azulado sobre claro, blanco sobre oscuro. Máximo contraste en ambos temas y lectura premium tipo Linear/Vercel. El secundario es bordeado.
+### Superficies
 
-### Neutros — Modo claro
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--band` | `#e2e5eb` | `#1c202a` | Secciones alternas y footer |
+| `--bg` | `#ebedf1` | `#222731` | Canvas de la página |
+| `--surface` | `#f4f6f8` | `#2c313d` | Tarjetas, paneles y botones secundarios |
+| `--raised` | `#f9fafb` | `#353b48` | Lo más cercano: placa del hero, opción activa del selector de tema, hovers |
+| `--well` | `#e5e8ed` | `#222732` | Rellenos hundidos: chips, íconos, contexto, canales de contacto |
+| `--border` | `#d3d7de` | `#3c4351` | Bordes de tarjeta y divisores |
+| `--border-strong` | `#b5bbc7` | `#555e6f` | Bordes de controles |
 
-Neutros tintados con el azul de marca, sin blanco puro en ninguna superficie. Conservan la luminosidad baja que resolvió la fatiga visual y recuperan el tono de marca que habían perdido los grises acromáticos. Es la técnica de GitHub y Stripe: grises con temperatura de marca.
+### Texto
 
-**Principio**: el azul es identidad y estructura (fondos, bordes, botón principal); el texto es neutro (negro y grises), y el coral es acción y énfasis (eyebrows, viñetas, hovers). Se probaron los títulos en azul de marca y se descartaron: el texto azul se leía menos sobrio que el negro.
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--text` | `#252930` | `#e6e8eb` | Títulos y texto destacado |
+| `--text-muted` | `#51555e` | `#b2b6be` | Párrafos |
+| `--text-subtle` | `#60656e` | `#a1a6b0` | Metadatos |
 
-| Token | Hex | Uso |
+### Marca, acción y estado
+
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--btn-primary` | `#26397c` | `#536db7` | Botón primario: azul de marca en los dos temas |
+| `--accent-solid` | `#c23c22` | `#c23c22` | Hover del botón primario y selección de texto |
+| `--accent-text` | `#b63921` | `#f99d89` | Eyebrows, íconos, hovers y anillo de foco |
+| `--status-ok` | `#06915f` | `#4bc98f` | Punto de estado "en uso" |
+| `--feature` | `#233261` | `#233261` | Panel de la cita en "Detrás de cada proyecto" |
+| `--scrim` | `#1c202a` | `#1c202a` | Placa y degradado sobre el retrato en mobile |
+| `--on-solid` | `#f4f5f8` | `#f4f5f8` | Texto sobre `btn-primary`, `accent-solid`, `feature` y `scrim` |
+
+**Regla del acento**: el coral de marca (`--brand-accent`, `#f86449`) es solo decorativo —líneas, viñetas y puntos—. Sobre fondos claros no llega a contraste AA (2.6:1 sobre `--bg`), así que para texto e íconos se usa siempre `--accent-text`.
+
+### Contraste
+
+Mínimos medidos en el navegador sobre todos los textos de la página, cada uno contra su fondo real:
+
+| | Claro | Oscuro |
 | --- | --- | --- |
-| `--bg` | `#eef1f7` | Canvas de la página |
-| `--band` | `#e4e9f4` | Secciones alternas, azuladas de baja intensidad |
-| `--surface` | `#f7f9fc` | Tarjetas elevadas (nunca `#ffffff`) |
-| `--surface-2` | `#e1e7f3` | Rellenos hundidos: chips, iconos, listas |
-| `--text` | `#1d1f24` | Títulos y texto destacado, casi negro neutro |
-| `--btn-primary` | `#152251` | Fondo del botón primario, en el azul de marca (en oscuro conserva el color claro invertido) |
-| `--text-muted` | `#52555d` | Párrafos, gris neutro |
-| `--text-subtle` | `#5a5d66` | Labels, metadatos |
-| `--border` | `#d6ddec` | Bordes de tarjeta |
-| `--border-strong` | `#bcc7df` | Bordes de controles |
-| `--card-hover` | `rgba(38, 55, 139, 0.35)` | Borde de las tarjetas de proyecto en hover || `--accent-text` | `#f86449` | Coral para eyebrows, iconos y hovers |
+| Texto principal | 10.9:1 | 9.1:1 |
+| Párrafos | 5.9:1 | 6.4:1 |
+| Metadatos | 4.6:1 | 4.6:1 |
+| Acento como texto | 4.6:1 | 5.6:1 |
+| Botón primario | 9.8:1 | 4.5:1 |
 
-Contraste mínimo medido sobre la superficie más oscura donde aparece cada token:
-
-| Token | Mínimo |
-| --- | --- |
-| `--text` | 13.3:1 |
-| `--text-muted` | 6.0:1 |
-| `--text-subtle` | 5.3:1 |
-
-La luminosidad de cada superficie es levemente menor que la de la paleta gris anterior, así que el tinte azul no vuelve a subir el brillo.
-
-**Ritmo de secciones**: Hero con degradado propio → Entorno (banda) → Perfil (canvas) → Experiencia (banda) → Proyectos (canvas) → Stack (banda) → Formación (canvas) → Detrás de cada proyecto (banda) → Contacto (canvas). La variante está en `sectionBand` (`src/styles.ts`). En modo oscuro `--band` es transparente, así que no hay bandas.
-
-**Fondo del Hero** (`.hero-bg`): degradado vertical de `--hero-top` (`#dce4f3`, azul suave) a `--hero-bottom`, grilla de 72 px y un tinte de marca al 6%. Es local al Hero, no una capa fija de toda la página. La grilla usa el azul de marca al 6%, que da exactamente la misma suavidad que la grilla gris anterior (1.10:1).
-
-**Modo oscuro**: todos los tokens que cambian en claro están redefinidos en los dos bloques oscuros, y `--card-hover` se fija igual a `--border`. El oscuro no hereda nada del bloque claro salvo el coral de marca, que es el mismo en ambos temas.
-
-### Neutros — Modo oscuro
-
-| Token          | Hex       |
-| -------------- | --------- |
-| `--bg`         | `#0b1226` |
-| `--surface`    | `#121a34` |
-| `--surface-2`  | `#18223f` |
-| `--text`       | `#f4f6fb` |
-| `--text-muted` | `#a8b0c7` |
-| `--text-subtle`| `#7d87a5` |
-| `--border`     | `#212c51` |
-| `--border-strong` | `#2e3b68` || `--accent-text`| `#ff8d76` |
-
-> Cambio respecto de v1: en oscuro, `surface` y `border` se desaturaron (antes `#152251` y `#26378b`). Los originales generaban tarjetas que se leían como bloques azules y bordes demasiado marcados.
+Varios valores están cerca del mínimo AA de 4.5:1: si se ajusta la luminosidad de una superficie o de un texto, hay que volver a medir.
 
 ### Elevación
 
-Tres niveles, expresados con los tokens `--shadow-sm/md/lg` (utilidades `shadow-card`, `shadow-panel`, `shadow-float`):
+Tres niveles (`--elev-1/2/3`), con la misma construcción en ambos temas: un filo de luz de 1px en el borde superior (`--rim`) y una sombra proyectada (`--shade-near`, `--shade-far`).
 
-| Nivel | Uso                                    |
-| ----- | -------------------------------------- |
-| 0     | Canvas de la página                    |
-| 1     | Tarjetas y paneles (`shadow-card`)     |
-| 2     | Paneles destacados y hover (`shadow-panel`) |
-| 3     | Elementos flotantes sobre imagen (`shadow-float`) |
+| Utilidad | Uso |
+| --- | --- |
+| `shadow-card` | Tarjetas, paneles y botones |
+| `shadow-panel` | Paneles destacados y hover de tarjetas |
+| `shadow-float` | Retrato, placa del hero y menú mobile |
 
-En claro son sombras reales; en oscuro son casi imperceptibles, porque en interfaces oscuras la profundidad la dan los bordes y la diferencia de superficie, no la sombra.
+**Imágenes** (clase `.media` + `ring-media-edge`): el hairline define el recorte cuando la foto es tan clara como el fondo. En oscuro, `.media` agrega un velo del 14% (`--media-veil`) para que las capturas blancas no encandilen.
 
-**Imágenes** (`shadow-media` + `ring-media-edge`): las fotos necesitan un tratamiento propio porque su contenido puede ser tan claro como el canvas y el borde se disuelve. La solución es la de GitHub y Stripe: un hairline de 1px algo más contrastado que el borde de las tarjetas (`--media-edge`, 16% en claro) más una sombra de tres capas de radio corto a largo. Define el recorte sin recurrir a una sombra grande que haría flotar la imagen.
+### Ritmo de secciones
+
+Hero → Entorno (banda) → Perfil → Experiencia (banda) → Proyectos → Stack (banda) → Formación → Detrás de cada proyecto (banda) → Contacto → Footer (banda). Las bandas existen en los dos temas y separan por tono, sin línea divisoria. La variante está en `sectionBand` (`src/styles.ts`).
+
+**Fondo del Hero** (`.hero-bg`): degradado de `--band` a `--bg`, grilla de 72 px, una luz fría detrás del titular y una cálida detrás del retrato.
+
+### Componentes compartidos
+
+Viven en `src/styles.ts` y son la única fuente de estas clases: `btnPrimary`, `btnSecondary`, `btnCompact`, `btnIcon`, `btnGhost`, `panel`, `panelGrid`, `card`, `panelTitle`, `chip`, `iconTile` y `bullet`. Ningún componente define colores propios.
+
+Las mayúsculas espaciadas quedan reservadas para el eyebrow de cada sección y las etiquetas de estado; los títulos de panel van en minúscula normal (`panelTitle`).
 
 ---
 
@@ -114,7 +115,7 @@ Escala:
 | Uso              | Clase                                              |
 | ---------------- | -------------------------------------------------- |
 | H1 (hero)        | `1.85rem` → `2.6rem` (sm) → `3.15rem` (lg), tracking-tight |
-| H2 (sección)     | `text-2xl` → `text-3xl` (sm)                        |
+| H2 (sección)     | `1.65rem` → `2.1rem` (sm), tracking-tight           |
 | H3 (tarjetas)    | `text-base` / `text-lg`                             |
 | Cuerpo           | `text-sm` / `text-base`, `leading-relaxed`          |
 | Eyebrow          | `text-xs`, uppercase, `tracking-[0.14em]`           |
@@ -124,6 +125,11 @@ Escala:
 ## 4. Modo claro / oscuro
 
 Tres estados: **sistema** (por defecto, sigue `prefers-color-scheme`), **claro** y **oscuro** forzados mediante `data-theme` en `<html>`. La preferencia se guarda en `localStorage` y se aplica con un script inline en `index.html` antes del primer pintado, para evitar parpadeo.
+
+El atributo solo cambia `color-scheme`; los colores los resuelve `light-dark()`. En el build, Vite lo traduce a un equivalente compatible con navegadores sin soporte nativo.
+
+El cambio manual de tema es un fundido único de toda la página (View Transitions, 280 ms). Sin soporte o con `prefers-reduced-motion`, el cambio es inmediato.
+
 ---
 
 ## 5. Estructura de contenido
@@ -136,7 +142,7 @@ Orden pensado para que el lector objetivo (reclutador / hiring manager de infrae
    - Las dos imágenes usan `sizes` condicionado al breakpoint para que la versión oculta no descargue el archivo grande.
 2. **El entorno** — cifras públicas de Grupo Slots (1985, +1350 colaboradores, +20 localidades, +60 puntos de operación) y las ocho unidades de negocio. Establece escala y criticidad antes de hablar de él mismo, y va siempre atribuido como dato público de la empresa.
 3. **Perfil** — reemplaza al viejo "Sobre mí". Tres tarjetas: infraestructura Microsoft, automatización y desarrollo. El texto en primera persona quedó reducido a un párrafo de cierre.
-4. **Experiencia** — tarjeta principal de Grupo Slots con contexto de la empresa, logros orientados a resultado y tecnologías. Bloque compacto para Metrickal.
+4. **Experiencia** — tarjeta principal de Grupo Slots con contexto de la empresa, logros orientados a resultado y tecnologías. Las experiencias anteriores (Metrickal y DirecTV) van debajo, en dos columnas.
 5. **Trabajo destacado** — orden por relevancia para el público objetivo: Portal TI (uso interno · en desarrollo) → Generador de Firmas (uso interno) → Instalador EXE (uso interno). El estado se marca con un punto de color: verde para lo que ya se usa, aunque siga en desarrollo, y ámbar para lo que está en desarrollo y todavía no se usa. Las tres portadas son capturas reales (`public/img/projects/`); un proyecto sin captura usa una composición propia, nunca un placeholder vacío.
 6. **Stack** — panel destacado de Infraestructura y Microsoft (el diferencial), y debajo desarrollo y datos/herramientas. La IA va como una línea de texto, no como categoría de habilidades: listar asistentes como "skills" lee a portfolio de estudiante.
 7. **Formación** — timeline de estudios + panel de cursos.
@@ -160,7 +166,7 @@ Navegación: nav fijo con blur al hacer scroll, scrollspy que resalta la secció
 
 ## 7. Accesibilidad y SEO
 
-- Foco visible global (`:focus-visible` con anillo de acento).
+- Foco visible global (`:focus-visible` con anillo en `--accent-text`).
 - Contraste: el acento nunca se usa como texto pequeño; para eso está `--accent-text`.
 - Imágenes con `width`/`height` para evitar CLS, `srcset` en el retrato y `loading="lazy"` fuera del hero.
 - `index.html` incluye: meta description, canonical, Open Graph + Twitter Card con imagen 1200×630 (`/img/og-image.jpg`), `theme-color` por esquema y JSON-LD de tipo `Person`.
@@ -177,7 +183,7 @@ Navegación: nav fijo con blur al hacer scroll, scrollspy que resalta la secció
 
 ## 9. Currículum
 
-Las tres versiones del CV viven en `assets-src/cv/` como HTML A4 con los mismos tokens, tipografía y patrones del sitio (eyebrow con línea coral, chips, puntos de estado, grilla del hero). `node assets-src/cv/generar-cv.mjs` las imprime a PDF con Chrome headless en `assets-src/cv/pdf/`.
+Las tres versiones del CV viven en `assets-src/cv/` como HTML A4 con la tipografía y los patrones del sitio (eyebrow con línea coral, chips, puntos de estado, grilla del hero). `node assets-src/cv/generar-cv.mjs` las imprime a PDF con Chrome headless en `assets-src/cv/pdf/`. Los colores son propios (`cv.css`): están pensados para papel blanco y no siguen los temas del sitio.
 
 - **Regla de sincronización**: cualquier dato laboral, técnico o formativo que cambie en el sitio se cambia también en los tres HTML del CV, y al revés.
 - **ATS**: ningún elemento con texto lleva `position`: Chrome escribe al final del PDF el texto posicionado, y el nombre dejaría de ser lo primero que lee un parser. Las viñetas son fondos y la grilla decorativa es una capa de `background`.

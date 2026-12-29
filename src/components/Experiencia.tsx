@@ -1,4 +1,4 @@
-import { chip, container, sectionBand } from "../styles"
+import { bullet, chip, container, panel, panelTitle, sectionBand } from "../styles"
 import Reveal from "./Reveal"
 import SectionHeader from "./SectionHeader"
 
@@ -33,7 +33,7 @@ function Experiencia() {
         </Reveal>
 
         <Reveal className="mt-14">
-          <article className="rounded-xl border border-border bg-surface p-7 shadow-card sm:p-9">
+          <article className={`${panel} p-7 sm:p-9`}>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h3 className="text-xl font-semibold text-text">
@@ -48,7 +48,7 @@ function Experiencia() {
               </span>
             </div>
 
-            <p className="mt-6 border-l-2 border-accent pl-4 text-[0.9375rem] leading-relaxed text-text-muted">
+            <p className="mt-6 rounded-lg bg-well px-5 py-4 text-[0.9375rem] leading-relaxed text-text-muted">
               Empresa de entretenimiento fundada en 1985, con más de 1350
               colaboradores en más de 20 localidades y ocho unidades de negocio. Una
               industria regulada donde la operación no puede detenerse.
@@ -57,10 +57,7 @@ function Experiencia() {
             <ul className="mt-7 flex flex-col gap-4">
               {LOGROS.map((logro) => (
                 <li key={logro} className="flex gap-3.5">
-                  <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
+                  <span className={`${bullet} mt-2`} aria-hidden="true" />
                   <span className="text-[0.9375rem] leading-relaxed text-text-muted">
                     {logro}
                   </span>
@@ -78,45 +75,43 @@ function Experiencia() {
           </article>
         </Reveal>
 
-        <Reveal className="mt-6">
-          <article className="rounded-xl border border-border bg-surface p-7 shadow-card">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="text-base font-semibold text-text">
-                Agente de Atención Telefónica
-              </h3>
-              <span className="text-xs font-medium text-text-subtle">
-                Oct 2024 – Dic 2024
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-text-muted">
-              Metrickal · Barcelona, España — 100% remoto
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-text-muted">
-              Atención a clientes de Ecoscooting y AliExpress dentro de un
-              equipo distribuido, trabajando de forma totalmente remota para
-              una empresa internacional.
-            </p>
-          </article>
-        </Reveal>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <Reveal className="h-full">
+            <article className={`${panel} h-full p-7`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 className={panelTitle}>Agente de Atención Telefónica</h3>
+                <span className="text-xs font-medium text-text-subtle">
+                  Oct 2024 – Dic 2024
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-text-muted">
+                Metrickal · Barcelona, España — 100% remoto
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-text-muted">
+                Atención a clientes de Ecoscooting y AliExpress dentro de un
+                equipo distribuido, trabajando de forma totalmente remota para
+                una empresa internacional.
+              </p>
+            </article>
+          </Reveal>
 
-        <Reveal className="mt-6">
-          <article className="rounded-xl border border-border bg-surface p-7 shadow-card">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="text-base font-semibold text-text">
-                Vendedor de servicios
-              </h3>
-              <span className="text-xs font-medium text-text-subtle">
-                Feb 2024 – Jul 2024
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-text-muted">
-              DirecTV · Villa Mercedes, San Luis, Argentina — 100% remoto
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-text-muted">
-              Comercialización de productos y servicios con seguimiento y cierre de ventas.
-            </p>
-          </article>
-        </Reveal>
+          <Reveal className="h-full" delay={80}>
+            <article className={`${panel} h-full p-7`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 className={panelTitle}>Vendedor de servicios</h3>
+                <span className="text-xs font-medium text-text-subtle">
+                  Feb 2024 – Jul 2024
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-text-muted">
+                DirecTV · Villa Mercedes, San Luis, Argentina — 100% remoto
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-text-muted">
+                Comercialización de productos y servicios con seguimiento y cierre de ventas.
+              </p>
+            </article>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

@@ -11,11 +11,11 @@ function SectionHeader({ eyebrow, title, lead }: SectionHeaderProps) {
         <span className="h-px w-6 bg-accent" aria-hidden="true" />
         {eyebrow}
       </p>
-      <h2 className="mt-4 text-2xl font-semibold tracking-tight text-balance text-text sm:text-3xl">
+      <h2 className="mt-4 text-[1.65rem] leading-tight font-semibold tracking-tight text-balance text-text sm:text-[2.1rem]">
         {title}
       </h2>
       {lead && (
-        <p className="mt-4 text-base leading-relaxed text-text-muted">{lead}</p>
+        <p className="mt-5 text-base leading-relaxed text-text-muted sm:text-[1.0625rem]">{lead}</p>
       )}
     </div>
   )

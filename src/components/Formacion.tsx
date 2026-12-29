@@ -1,4 +1,4 @@
-import { container, section } from "../styles"
+import { container, panel, panelTitle, section } from "../styles"
 import Reveal from "./Reveal"
 import SectionHeader from "./SectionHeader"
 
@@ -42,7 +42,7 @@ function Formacion() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <div className="flex flex-col gap-8 border-l border-border pl-7">
+            <div className="flex flex-col gap-8 border-l border-border-strong pl-7">
               {ESTUDIOS.map((estudio) => (
                 <div key={estudio.titulo} className="relative">
                   <span
@@ -51,9 +51,7 @@ function Formacion() {
                     }`}
                     aria-hidden="true"
                   />
-                  <h3 className="text-base font-semibold text-text">
-                    {estudio.titulo}
-                  </h3>
+                  <h3 className={panelTitle}>{estudio.titulo}</h3>
                   <p className="mt-1 text-sm text-text-muted">
                     {estudio.institucion}
                   </p>
@@ -66,10 +64,8 @@ function Formacion() {
           </Reveal>
 
           <Reveal delay={80}>
-            <div className="rounded-xl border border-border bg-surface p-7 shadow-card">
-              <h3 className="text-sm font-semibold tracking-[0.14em] text-text-subtle uppercase">
-                Cursos
-              </h3>
+            <div className={`${panel} p-7`}>
+              <h3 className={panelTitle}>Cursos</h3>
               <ul className="mt-5 flex flex-col divide-y divide-border">
                 {CURSOS.map((curso) => (
                   <li key={curso.nombre} className="py-3 first:pt-0 last:pb-0">

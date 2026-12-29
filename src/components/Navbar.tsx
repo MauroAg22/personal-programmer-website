@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { CV_URL } from "../data"
-import { container } from "../styles"
+import { btnCompact, container } from "../styles"
 import ThemeToggle from "./ThemeToggle"
 import { Close, Download, Menu } from "./icons"
 
@@ -26,9 +26,9 @@ function Navbar() {
   }, [])
 
   useEffect(() => {
-    const sections = LINKS.map((link) => document.getElementById(link.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    )
+    // Se observan todas, no solo las enlazadas: al volver al hero o pasar por una
+    // sección sin enlace, el menú deja de marcar la anterior
+    const sections = document.querySelectorAll("main > section[id]")
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -47,8 +47,8 @@ function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "border-b border-border bg-background/90 shadow-card backdrop-blur-md"
+        scrolled || open
+          ? "border-b border-border bg-background/85 backdrop-blur-md"
           : "border-b border-transparent"
       }`}
     >
@@ -70,9 +70,9 @@ function Navbar() {
               key={link.id}
               href={`#${link.id}`}
               aria-current={active === link.id ? "true" : undefined}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                 active === link.id
-                  ? "text-text"
+                  ? "bg-text/7 text-text"
                   : "text-text-muted hover:text-accent-text"
               }`}
             >
@@ -88,7 +88,7 @@ function Navbar() {
             href={CV_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-strong px-3.5 text-sm font-semibold text-text transition-colors hover:border-accent hover:text-accent-text"
+            className={btnCompact}
           >
             <Download className="h-4 w-4" />
             CV
@@ -99,7 +99,7 @@ function Navbar() {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong bg-surface text-text shadow-card lg:hidden"
           >
             {open ? <Close className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -107,14 +107,19 @@ function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-border bg-background/95 backdrop-blur-md lg:hidden">
-          <div className={`${container} flex flex-col py-3`}>
+        <nav className="border-t border-border bg-surface shadow-float lg:hidden">
+          <div className={`${container} flex flex-col gap-1 py-3`}>
             {LINKS.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-2.5 text-sm font-medium text-text-muted transition-colors hover:text-accent-text"
+                aria-current={active === link.id ? "true" : undefined}
+                className={`-mx-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
+                  active === link.id
+                    ? "bg-text/7 text-text"
+                    : "text-text-muted hover:text-accent-text"
+                }`}
               >
                 {link.label}
               </a>

@@ -1,4 +1,4 @@
-import { container, sectionBand } from "../styles"
+import { bullet, container, panel, panelGrid, panelTitle, sectionBand } from "../styles"
 import Reveal from "./Reveal"
 import SectionHeader from "./SectionHeader"
 
@@ -33,10 +33,10 @@ function Entorno() {
         </Reveal>
 
         <Reveal className="mt-14">
-          <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border shadow-card sm:grid-cols-2 lg:grid-cols-4">
+          <div className={`${panelGrid} grid-cols-2 lg:grid-cols-4`}>
             {CIFRAS.map((cifra) => (
-              <div key={cifra.label} className="bg-surface px-7 py-8">
-                <p className="text-3xl font-semibold tracking-tight text-text">
+              <div key={cifra.label} className="bg-surface px-5 py-6 sm:px-7 sm:py-8">
+                <p className="text-3xl font-semibold tracking-tight text-text tabular-nums sm:text-4xl">
                   {cifra.valor}
                 </p>
                 <p className="mt-2 text-sm text-text-muted">{cifra.label}</p>
@@ -46,23 +46,16 @@ function Entorno() {
         </Reveal>
 
         <Reveal className="mt-6">
-          <div className="rounded-xl border border-border bg-surface p-7 shadow-card sm:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h3 className="text-sm font-semibold tracking-[0.14em] text-text-subtle uppercase">
-                Negocios a los que doy soporte
-              </h3>
-            </div>
+          <div className={`${panel} p-7 sm:p-8`}>
+            <h3 className={panelTitle}>Negocios a los que doy soporte</h3>
 
-            <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
               {UNIDADES.map((unidad) => (
                 <li
                   key={unidad}
                   className="flex items-center gap-2.5 text-sm text-text"
                 >
-                  <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
+                  <span className={bullet} aria-hidden="true" />
                   {unidad}
                 </li>
               ))}

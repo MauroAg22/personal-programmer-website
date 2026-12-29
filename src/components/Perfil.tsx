@@ -1,4 +1,4 @@
-import { container, section } from "../styles"
+import { container, iconTile, panelGrid, panelTitle, section } from "../styles"
 import Reveal from "./Reveal"
 import SectionHeader from "./SectionHeader"
 import { Code, Server, Terminal } from "./icons"
@@ -36,21 +36,21 @@ function Perfil() {
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border shadow-card md:grid-cols-3">
-          {AREAS.map(({ Icon, titulo, texto }, index) => (
-            <Reveal key={titulo} className="h-full" delay={index * 80}>
-              <div className="flex h-full flex-col gap-4 bg-surface p-7">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface-2 text-accent-text">
+        <Reveal className="mt-14">
+          <div className={`${panelGrid} md:grid-cols-3`}>
+            {AREAS.map(({ Icon, titulo, texto }) => (
+              <div key={titulo} className="flex flex-col gap-4 bg-surface p-7">
+                <span className={iconTile}>
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="text-base font-semibold text-text">{titulo}</h3>
+                <h3 className={panelTitle}>{titulo}</h3>
                 <p className="text-[0.9375rem] leading-relaxed text-text-muted">
                   {texto}
                 </p>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal>
           <p className="mt-10 max-w-3xl text-[0.9375rem] leading-relaxed text-text-muted">

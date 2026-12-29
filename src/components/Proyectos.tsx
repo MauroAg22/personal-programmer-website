@@ -1,4 +1,4 @@
-import { chip, container, section } from "../styles"
+import { card, chip, container, section } from "../styles"
 import Reveal from "./Reveal"
 import SectionHeader from "./SectionHeader"
 import { ArrowUpRight } from "./icons"
@@ -16,7 +16,7 @@ interface Proyecto {
 const PROYECTOS: Proyecto[] = [
   {
     titulo: "Portal TI",
-    estado: { label: "Uso interno · En desarrollo", color: "bg-emerald-500" },
+    estado: { label: "Uso interno · En desarrollo", color: "bg-status-ok" },
     descripcion:
       "Portal general de Sistemas que centraliza la mesa de ayuda, las redes de la empresa y el entorno Microsoft 365, con ingreso mediante las cuentas de Active Directory. El equipo ya lo usa y sigue sumando funciones.",
     stack: [
@@ -40,7 +40,7 @@ const PROYECTOS: Proyecto[] = [
   },
   {
     titulo: "Generador de Firmas",
-    estado: { label: "Uso interno", color: "bg-emerald-500" },
+    estado: { label: "Uso interno", color: "bg-status-ok" },
     descripcion:
       "Herramienta institucional con la que el equipo de Soporte de Grupo Slots emite firmas de correo homologadas, con el formato y la identidad de cada unidad de negocio.",
     stack: ["HTML", "CSS", "JavaScript", "JSON"],
@@ -57,7 +57,7 @@ const PROYECTOS: Proyecto[] = [
   },
   {
     titulo: "Instalador EXE Corporativo",
-    estado: { label: "Uso interno", color: "bg-emerald-500" },
+    estado: { label: "Uso interno", color: "bg-status-ok" },
     descripcion:
       "Instalador que deja un equipo nuevo listo para trabajar: instala en silencio todo el software estándar de la empresa, deja configurada la asistencia remota y da de alta el equipo en la base de datos. Redujo un 60 % el tiempo de puesta a punto.",
     stack: ["InnoSetup", "CMD", "Silent install"],
@@ -89,8 +89,8 @@ function Proyectos() {
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PROYECTOS.map((proyecto, index) => (
             <Reveal key={proyecto.titulo} className="h-full" delay={index * 80}>
-              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-card transition hover:border-card-hover hover:shadow-panel">
-                <div className="h-44 overflow-hidden border-b border-border">
+              <article className={`${card} flex h-full flex-col overflow-hidden`}>
+                <div className="media h-44 overflow-hidden border-b border-border">
                   {proyecto.cover}
                 </div>
 

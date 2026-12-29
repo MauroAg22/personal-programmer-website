@@ -1,4 +1,4 @@
-import { container, sectionBand } from "../styles"
+import { container, panelGrid, panelTitle, sectionBand } from "../styles"
 import Reveal from "./Reveal"
 import SectionHeader from "./SectionHeader"
 
@@ -37,27 +37,26 @@ function Gratitud() {
           />
         </Reveal>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border shadow-card md:grid-cols-2">
-          {RECONOCIMIENTOS.map(({ titulo, texto }, index) => (
-            <Reveal key={titulo} className="h-full" delay={index * 80}>
-              <div className="flex h-full flex-col gap-4 bg-surface p-7 sm:p-8">
-                <span className="h-px w-8 bg-accent" aria-hidden="true" />
-                <h3 className="text-base font-semibold text-text">{titulo}</h3>
+        <Reveal className="mt-14">
+          <div className={`${panelGrid} md:grid-cols-2`}>
+            {RECONOCIMIENTOS.map(({ titulo, texto }) => (
+              <div key={titulo} className="flex flex-col gap-3 bg-surface p-7 sm:p-8">
+                <h3 className={panelTitle}>{titulo}</h3>
                 <p className="text-[0.9375rem] leading-relaxed text-text-muted">
                   {texto}
                 </p>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal className="mt-6">
-          <figure className="rounded-xl bg-primary px-8 py-12 text-center shadow-panel sm:px-12">
+          <figure className="rounded-xl bg-feature px-8 py-12 text-center shadow-panel sm:px-12">
             <span
               className="mx-auto block h-px w-10 bg-accent"
               aria-hidden="true"
             />
-            <blockquote className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-balance text-white sm:text-xl">
+            <blockquote className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-balance text-on-solid sm:text-xl">
               Ningún logro es completamente individual. También
               le pertenece a quienes formaron parte de mi camino. Simplemente ¡GRACIAS!
             </blockquote>

@@ -1,4 +1,4 @@
-import { container, sectionBand } from "../styles"
+import { container, iconTile, panel, panelTitle, sectionBand } from "../styles"
 import Reveal from "./Reveal"
 import SectionHeader from "./SectionHeader"
 import { Cloud, Server, Shield, Windows } from "./icons"
@@ -66,10 +66,10 @@ const GRUPOS: { titulo: string; items: Tech[] }[] = [
 
 function TechItem({ nombre, icono }: Tech) {
   return (
-    <li className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm text-text">
+    <li className="inline-flex items-center gap-2 rounded-lg bg-well px-3 py-2 text-sm text-text">
       <span
         aria-hidden="true"
-        className="h-5 w-5 shrink-0 bg-current text-text"
+        className="h-5 w-5 shrink-0 bg-current text-text-muted"
         style={{
           maskImage: `url(${icono})`,
           WebkitMaskImage: `url(${icono})`,
@@ -99,15 +99,13 @@ function Stack() {
         </Reveal>
 
         <Reveal className="mt-14">
-          <div className="rounded-xl border border-border bg-surface p-7 shadow-card sm:p-9">
-            <h3 className="text-sm font-semibold tracking-[0.14em] text-text-subtle uppercase">
-              Infraestructura y Microsoft
-            </h3>
-            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className={`${panel} p-7 sm:p-9`}>
+            <h3 className={panelTitle}>Infraestructura y Microsoft</h3>
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {MICROSOFT.map(({ Icon, nombre, detalle }) => (
                 <div key={nombre} className="flex gap-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-accent-text">
-                    <Icon className="h-4.5 w-4.5" />
+                  <span className={iconTile}>
+                    <Icon className="h-5 w-5" />
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-text">{nombre}</p>
@@ -124,10 +122,8 @@ function Stack() {
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           {GRUPOS.map((grupo, index) => (
             <Reveal key={grupo.titulo} className="h-full" delay={index * 80}>
-              <div className="h-full rounded-xl border border-border bg-surface p-7 shadow-card">
-                <h3 className="text-sm font-semibold tracking-[0.14em] text-text-subtle uppercase">
-                  {grupo.titulo}
-                </h3>
+              <div className={`${panel} h-full p-7`}>
+                <h3 className={panelTitle}>{grupo.titulo}</h3>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {grupo.items.map((item) => (
                     <TechItem key={item.nombre} {...item} />

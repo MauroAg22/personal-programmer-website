@@ -9,6 +9,7 @@ import {
 } from "../data"
 import { btnPrimary, btnSecondary, container, section } from "../styles"
 import Reveal from "./Reveal"
+import SectionHeader from "./SectionHeader"
 import { Download, Github, Linkedin, Mail, MapPin, Whatsapp } from "./icons"
 
 const CANALES = [
@@ -26,18 +27,11 @@ function Contacto() {
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-panel">
             <div className="grid gap-10 p-8 sm:p-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <p className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-accent-text uppercase">
-                  <span className="h-px w-6 bg-accent" aria-hidden="true" />
-                  Contacto
-                </p>
-                <h2 className="mt-4 text-2xl font-semibold tracking-tight text-balance text-text sm:text-3xl">
-                  ¿Buscás a alguien que sostenga la infraestructura y además
-                  construya las herramientas?
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-text-muted">
-                  Escribime y te respondo. Estoy en San Luis, Argentina, y
-                  trabajo tanto presencial como en remoto.
-                </p>
+                <SectionHeader
+                  eyebrow="Contacto"
+                  title="¿Buscás a alguien que sostenga la infraestructura y además construya las herramientas?"
+                  lead="Escribime y te respondo. Estoy en San Luis, Argentina, y trabajo tanto presencial como en remoto."
+                />
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href={MAILTO} className={btnPrimary}>
@@ -68,7 +62,7 @@ function Contacto() {
                     href={href}
                     target={href.startsWith("mailto:") ? undefined : "_blank"}
                     rel="noreferrer"
-                    className="group flex items-center gap-3.5 bg-surface-2 px-5 py-4 text-sm text-text transition-colors hover:text-accent-text"
+                    className="group flex items-center gap-3.5 bg-well px-5 py-4 text-sm text-text transition-colors hover:bg-raised hover:text-accent-text"
                   >
                     <Icon className="h-4.5 w-4.5 shrink-0 text-text-subtle transition-colors group-hover:text-accent-text" />
                     <span className="truncate">{label}</span>

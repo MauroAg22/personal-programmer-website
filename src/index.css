@@ -1,132 +1,116 @@
 @import "tailwindcss";
 
+/*
+ * Un solo sistema, dos exposiciones. Cada token se define una única vez con
+ * light-dark(claro, oscuro), así que ningún color puede existir en un tema y
+ * faltar en el otro. Los neutros comparten matiz (265, el azul de marca) y solo
+ * cambia la luminosidad.
+ *
+ * El orden de profundidad es el mismo en ambos temas: lo que se acerca, se
+ * aclara.  band < background < surface < raised, y well se hunde en la tarjeta.
+ */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  --brand-primary: #152251;
-  --brand-primary-600: #203075;
-  --brand-primary-500: #26378b;
+  /* Marca: constantes, no dependen del tema */
   --brand-accent: #f86449;
+  --feature: oklch(0.33 0.085 268);
+  --scrim: oklch(0.245 0.02 265);
+  --on-solid: oklch(0.97 0.004 265);
 
-  --bg: #eef1f7;
-  --band: #e4e9f4;
-  --surface: #f7f9fc;
-  --surface-2: #e1e7f3;
-  --text: #1d1f24;
-  --btn-primary: #152251;
-  --text-muted: #52555d;
-  --text-subtle: #5a5d66;
-  --border: #d6ddec;
-  --border-strong: #bcc7df;
-  --card-hover: rgba(38, 55, 139, 0.35);
-  --accent-text: #f86449;
-  --accent-solid: #f86449;
+  /* Superficies, de la más lejana a la más cercana */
+  --band: light-dark(oklch(0.922 0.008 265), oklch(0.245 0.02 265));
+  --bg: light-dark(oklch(0.945 0.006 265), oklch(0.272 0.021 265));
+  --surface: light-dark(oklch(0.972 0.004 265), oklch(0.314 0.023 265));
+  --raised: light-dark(oklch(0.985 0.002 265), oklch(0.352 0.025 265));
+  --well: light-dark(oklch(0.93 0.008 265), oklch(0.272 0.022 265));
 
-  --hero-top: #dce4f3;
-  --hero-bottom: #eef1f7;
-  --grid-line: rgba(38, 55, 139, 0.06);
-  --glow: rgba(38, 55, 139, 0.06);
+  /* Bordes */
+  --border: light-dark(oklch(0.878 0.011 265), oklch(0.383 0.026 265));
+  --border-strong: light-dark(oklch(0.79 0.018 265), oklch(0.48 0.03 265));
 
-  --shadow-sm: 0 1px 2px rgba(21, 34, 81, 0.05), 0 1px 3px rgba(21, 34, 81, 0.04);
-  --shadow-md: 0 2px 4px rgba(21, 34, 81, 0.04), 0 8px 22px rgba(21, 34, 81, 0.065);
-  --shadow-lg: 0 4px 8px rgba(21, 34, 81, 0.05), 0 16px 38px rgba(21, 34, 81, 0.09);
-  --media-edge: rgba(21, 34, 81, 0.15);
-  --shadow-media:
-    0 1px 2px rgba(21, 34, 81, 0.06), 0 6px 12px rgba(21, 34, 81, 0.06),
-    0 18px 36px rgba(21, 34, 81, 0.08);
+  /* Texto: grafito y gris claro, nunca negro ni blanco puros */
+  --text: light-dark(oklch(0.28 0.014 265), oklch(0.93 0.005 265));
+  --text-muted: light-dark(oklch(0.45 0.016 265), oklch(0.775 0.013 265));
+  --text-subtle: light-dark(oklch(0.505 0.016 265), oklch(0.725 0.015 265));
+
+  /* Acción y énfasis */
+  --btn-primary: light-dark(oklch(0.37 0.115 268), oklch(0.549 0.12 268));
+  --accent-text: light-dark(oklch(0.525 0.165 33), oklch(0.785 0.115 33));
+  --accent-solid: oklch(0.55 0.175 33);
+  --status-ok: light-dark(oklch(0.58 0.13 160), oklch(0.75 0.14 160));
+
+  /* Luz: borde superior iluminado y sombra proyectada */
+  --rim: light-dark(oklch(1 0 0 / 0.75), oklch(1 0 0 / 0.045));
+  --shade-near: light-dark(oklch(0.33 0.05 268 / 0.07), oklch(0 0 0 / 0.2));
+  --shade-far: light-dark(oklch(0.33 0.05 268 / 0.13), oklch(0 0 0 / 0.34));
+
+  --elev-1: inset 0 1px 0 var(--rim), 0 1px 2px var(--shade-near);
+  --elev-2:
+    inset 0 1px 0 var(--rim), 0 1px 2px var(--shade-near), 0 10px 24px -8px var(--shade-far);
+  --elev-3:
+    inset 0 1px 0 var(--rim), 0 2px 4px var(--shade-near), 0 20px 40px -12px var(--shade-far);
+
+  /* Imágenes: recorte de 1px y velo que baja el brillo de las capturas de noche */
+  --media-edge: light-dark(oklch(0.33 0.05 268 / 0.14), oklch(1 0 0 / 0.1));
+  --media-veil: light-dark(transparent, oklch(0.272 0.021 265 / 0.14));
+
+  /* Hero: grilla fría y luz cálida detrás del retrato */
+  --grid-line: light-dark(oklch(0.37 0.115 268 / 0.055), oklch(0.8 0.06 268 / 0.045));
+  --glow-cool: light-dark(oklch(0.55 0.125 268 / 0.08), oklch(0.6 0.125 268 / 0.1));
+  --glow-warm: light-dark(oklch(0.72 0.15 40 / 0.1), oklch(0.72 0.15 40 / 0.055));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --bg: #0b1226;
-    --band: transparent;
-    --surface: #121a34;
-    --surface-2: #18223f;
-    --text: #f4f6fb;
-    --btn-primary: #f4f6fb;
-    --text-muted: #a8b0c7;
-    --text-subtle: #7d87a5;
-    --border: #212c51;
-    --border-strong: #2e3b68;
-    --card-hover: var(--border);
-
-    --hero-top: #0b1226;
-    --hero-bottom: #0b1226;
-    --grid-line: rgba(148, 170, 255, 0.055);
-    --glow: rgba(88, 116, 255, 0.12);
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
-    --media-edge: rgba(255, 255, 255, 0.11);
-    --shadow-media: 0 2px 6px rgba(0, 0, 0, 0.35), 0 20px 44px rgba(0, 0, 0, 0.45);
-  }
+/* El selector de tema solo cambia el esquema; light-dark() resuelve el resto */
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-
-  --bg: #0b1226;
-  --band: transparent;
-  --surface: #121a34;
-  --surface-2: #18223f;
-  --text: #f4f6fb;
-  --btn-primary: #f4f6fb;
-  --text-muted: #a8b0c7;
-  --text-subtle: #7d87a5;
-  --border: #212c51;
-  --border-strong: #2e3b68;
-  --card-hover: var(--border);
-
-  --hero-top: #0b1226;
-  --hero-bottom: #0b1226;
-  --grid-line: rgba(148, 170, 255, 0.055);
-  --glow: rgba(88, 116, 255, 0.12);
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
-  --media-edge: rgba(255, 255, 255, 0.11);
-  --shadow-media: 0 2px 6px rgba(0, 0, 0, 0.35), 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-primary: var(--brand-primary);
-  --color-primary-600: var(--brand-primary-600);
-  --color-primary-500: var(--brand-primary-500);
+  --color-band: var(--band);
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-well: var(--well);
+  --color-feature: var(--feature);
+  --color-scrim: var(--scrim);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-media-edge: var(--media-edge);
+
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-on-solid: var(--on-solid);
+
+  --color-btn-primary: var(--btn-primary);
   --color-accent: var(--brand-accent);
   --color-accent-text: var(--accent-text);
   --color-accent-solid: var(--accent-solid);
+  --color-status-ok: var(--status-ok);
 
-  --color-background: var(--bg);
-  --color-band: var(--band);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-text: var(--text);
-  --color-btn-primary: var(--btn-primary);
-  --color-text-muted: var(--text-muted);
-  --color-text-subtle: var(--text-subtle);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-card-hover: var(--card-hover);
-
-  --color-media-edge: var(--media-edge);
-
-  --shadow-card: var(--shadow-sm);
-  --shadow-panel: var(--shadow-md);
-  --shadow-float: var(--shadow-lg);
-  --shadow-media: var(--shadow-media);
+  --shadow-card: var(--elev-1);
+  --shadow-panel: var(--elev-2);
+  --shadow-float: var(--elev-3);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+}
+
+html {
+  background-color: var(--bg);
+  scrollbar-color: var(--border-strong) var(--bg);
 }
 
 body {
@@ -137,15 +121,45 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@layer base {
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
 :focus-visible {
-  outline: 2px solid var(--brand-accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
-  border-radius: 3px;
 }
 
 ::selection {
-  background: var(--brand-accent);
-  color: #fff;
+  background: var(--accent-solid);
+  color: var(--on-solid);
+}
+
+/* Cambio de tema: fundido único de toda la página en lugar de que cada
+   elemento cambie a su propio ritmo */
+.theme-switching * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+
+.media {
+  position: relative;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--media-veil);
+  pointer-events: none;
 }
 
 .hero-bg {
@@ -154,7 +168,7 @@ body {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(to bottom, var(--hero-top), var(--hero-bottom));
+  background: linear-gradient(to bottom, var(--band), var(--bg));
 }
 
 .hero-bg::before {
@@ -172,9 +186,10 @@ body {
 .hero-bg::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 75%;
-  background: radial-gradient(ellipse 60% 100% at 50% 0%, var(--glow), transparent 70%);
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 65% at 74% 48%, var(--glow-warm), transparent 75%),
+    radial-gradient(ellipse 60% 75% at 35% 0%, var(--glow-cool), transparent 70%);
 }
 
 .reveal {
