@@ -15,6 +15,30 @@ interface Proyecto {
 
 const PROYECTOS: Proyecto[] = [
   {
+    titulo: "Portal TI",
+    estado: { label: "Uso interno · En desarrollo", color: "bg-emerald-500" },
+    descripcion:
+      "Portal general de Sistemas que centraliza la mesa de ayuda, las redes de la empresa y el entorno Microsoft 365, con ingreso mediante las cuentas de Active Directory. El equipo ya lo usa y sigue sumando funciones.",
+    stack: [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Active Directory",
+    ],
+    cover: (
+      <img
+        src="/img/projects/portal-ti.webp"
+        alt="Captura de pantalla de Portal TI, el portal general de Sistemas de Grupo Slots"
+        loading="lazy"
+        className="h-full w-full object-cover object-top-left"
+      />
+    ),
+    enlaces: [],
+    nota: "Código en el GitLab interno de la empresa",
+  },
+  {
     titulo: "Generador de Firmas",
     estado: { label: "Uso interno", color: "bg-emerald-500" },
     descripcion:
@@ -48,29 +72,6 @@ const PROYECTOS: Proyecto[] = [
     enlaces: [],
     nota: "Código en el GitLab interno de la empresa",
   },
-  {
-    titulo: "Clinic System",
-    estado: { label: "En desarrollo", color: "bg-amber-500" },
-    descripcion:
-      "Sistema de gestión para clínicas y hospitales: médicos, especialidades, pacientes y consultas. Proyecto propio para profundizar en backend y modelado de datos.",
-    stack: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
-    cover: (
-      <img
-        src="/img/projects/clinic-system.webp"
-        alt="Captura de pantalla de Clinic System"
-        loading="lazy"
-        className="h-full w-full object-cover object-top-left"
-      />
-    ),
-    enlaces: [
-      { label: "Código", href: "https://github.com/MauroAg22/clinic-system" },
-      {
-        label: "Demo",
-        href: "https://maurolucero.com.ar/projects/clinic-system/",
-        disabled: true,
-      },
-    ],
-  },
 ]
 
 function Proyectos() {
@@ -81,7 +82,7 @@ function Proyectos() {
           <SectionHeader
             eyebrow="Trabajo destacado"
             title="Herramientas que resuelven problemas reales"
-            lead="Dos de estos proyectos se usan hoy dentro de la empresa. El tercero es donde practico lo que todavía no uso en producción."
+            lead="Tres herramientas que se usan hoy dentro de la empresa. El portal, además, sigue en desarrollo y suma funciones de forma constante."
           />
         </Reveal>
 

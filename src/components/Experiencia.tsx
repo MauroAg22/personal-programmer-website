@@ -4,7 +4,8 @@ import SectionHeader from "./SectionHeader"
 
 const LOGROS = [
   "Administro Active Directory y el entorno Microsoft 365 y Entra ID de la empresa, con soporte presencial y remoto a colaboradores y negocios, en un equipo de Sistemas que resuelve unos 30 tickets por semana.",
-  "Diseñé y desarrollé el Generador de Firmas institucional: hoy está en producción y el equipo de Soporte lo usa para emitir firmas de correo estandarizadas y homologadas.",
+  "Desarrollo Portal TI, el portal general de Sistemas que centraliza la mesa de ayuda, las redes de la empresa y el entorno Microsoft 365: el equipo ya lo usa y suma funciones de forma constante.",
+  "Diseñé y desarrollé el Generador de Firmas institucional, que hoy usa el equipo de Soporte para emitir firmas de correo estandarizadas y homologadas.",
   "Automaticé la puesta a punto de equipos con scripts de instalación silenciosa que evolucionaron en un instalador EXE corporativo, incluyendo toda la configuración: redujo un 60 % el tiempo por equipo y liberó a una persona de supervisar instalaciones.",
   "A cargo del soporte a los sistemas de eventos hípicos del Hipódromo de La Punta, donde cada jornada depende de que la infraestructura no falle.",
 ]

@@ -52,7 +52,7 @@ Ese cruce —infraestructura Microsoft en producción y desarrollo de software�
 | **El entorno** | Escala de la empresa donde trabajo y sus ocho unidades de negocio, con los datos públicos de la compañía. |
 | **Perfil** | Las tres áreas en las que trabajo: infraestructura Microsoft, automatización y desarrollo de software. |
 | **Experiencia** | Trayectoria en Grupo Slots con logros concretos, más la experiencia previa en modalidad remota internacional. |
-| **Trabajo destacado** | Herramientas en producción (Generador de Firmas, Instalador EXE Corporativo) y proyectos propios. |
+| **Trabajo destacado** | Herramientas de uso interno en la empresa: Portal TI, Generador de Firmas e Instalador EXE Corporativo. |
 | **Stack** | Tecnologías agrupadas, con el ecosistema Microsoft como eje principal. |
 | **Formación** | Estudios universitarios, título técnico y cursos. |
 | **Contacto** | Canales directos: email, WhatsApp, LinkedIn y GitHub. |
